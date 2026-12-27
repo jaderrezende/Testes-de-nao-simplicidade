@@ -206,5 +206,8 @@ def SylowList(Nmin, Nmax):
     return []
 
 
-#print(find(1,1000))
+#print(len(find(20000,50000)))
+# 17 de 1 a 1000
+# 162 de 1000 a 10000
+# 492 de 10000 a 50000
 #SylowList(24,25) 
