@@ -91,10 +91,18 @@ def teo_2n(N): # Se #G é par mas #G/2 é impar, G não é simples
     if 2.divides(N):
         f=dict(factor(N))
         return f[2]==1
-    
-def p_min_cy(N): # se P é um p-sylow, com p menor primo que divide N, P tem complemento normal. 
-    p=min(np(N))
-    return not p**2.divides(N)
+
+def cor_Frob(N):
+    L=dict(factor(N))
+    for p in L:
+        ganhamo= True
+        for e in range(1,L[p]+1):
+            if not gcd((N/p^L[p]), p^e-1)==1:
+                ganhamo= False
+                break
+        if ganhamo:
+            return ganhamo
+            
 ######
         
 def teste(N):
@@ -104,8 +112,8 @@ def teste(N):
         return True
     if teo_2n(N):
         return True
-    if p_min_cy(N):
-        return True 
+    if cor_Frob(N):
+        return True
     L=np(N)
     L=teste1(N,L)
     L=teste2(N,L)
@@ -197,5 +205,6 @@ def SylowList(Nmin, Nmax):
     
     return []
 
-#print(len(find(1,10000)))
+
+#print(find(1,1000))
 #SylowList(24,25) 
