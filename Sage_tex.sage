@@ -105,7 +105,7 @@ def cor_Frob(N):
             
 ######
         
-def teste(N):
+def teste_tabel(N):
     if N==1:
         return True
     if teo_pq_fraco(N):
@@ -114,15 +114,29 @@ def teste(N):
         return True
     if cor_Frob(N):
         return True
+    # Depois eu faço isso aí
     L=np(N)
+    tab={}
+    tab[t1] = {
+    p: [x for x in L[p] if x not in teste1(N,L)[p]]
+    for p in L}
     L=teste1(N,L)
+    tab[t2] = {
+    p: [x for x in L[p] if x not in teste2(N,L)[p]]
+    for p in L}
     L=teste2(N,L)
-    L=teste3(N,L)
+    tab[t3] = {
+    p: [x for x in L[p] if x not in teste3(N,L)[p]]
+    for p in L}
+    L=teste3(N,L)    
+    tab[nc] = {
+    p: [x for x in L[p] if x not in normal_comp(N,L)[p]]
+    for p in L}
     L=normal_comp(N,L)
     if any([len(L[p])==0 for p in L]):
-        return True
+        return ("np",min([p for p in L if len(L[p])==0]) , tab)
         
-    if teste_cont(N,L):
+    if teste_cont(N,L): # Depois
         return True
     return False
         
