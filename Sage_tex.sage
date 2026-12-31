@@ -151,7 +151,29 @@ def find(a,b):
     
   ##### Latex ####
     
+def tex_np_vazio(N,p):
+    print(f"{N} não é simples pois, para qualquer valor de n_{p}(G) com #G={G} G tem um subrupo normal. Note que, pelos teoremas de Sylow, temos n_{p}(G)\in({np(N)[p]})")
 
+def rem_np(N,x,p,L):
+    if x="t1":
+    print(f"n_{p}(G) não pode ser nenhum dos elementos de {L}, pelo TESTE1")
+    if x="t2":
+    print(f"n_{p}(G) não pode ser nenhum dos elementos de {L}, pelo TESTE2")
+    if x="t3":
+    print(f"n_{p}(G) não pode ser nenhum dos elementos de {L}, pelo TESTE3")
+    if x="t1":
+    print(f"n_{p}(G) não pode ser nenhum dos elementos de {L}, pelo TESTE DO COMPLEMENTO NORMAL")
+    
+def teste_tex(N):
+    R=teste_tabel
+    if R[0]=='np':
+        p=R[1]
+        tab=R[3]
+        tex_np_vazio(N,p)
+        for x in tab:
+            if len(tab[x][p])!=0:
+                rem_np(N,x,p,tab[x][p])
+    
 def np_note(L):
     t=''
     for p in L:
