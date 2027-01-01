@@ -117,20 +117,23 @@ def teste_tabel(N):
     # Depois eu faço isso aí
     L=np(N)
     tab={}
-    tab[t1] = {
-    p: [x for x in L[p] if x not in teste1(N,L)[p]]
+    L0 = {p: L[p][:] for p in L}
+    tab['t1'] = {
+    p: [x for x in L[p] if x not in teste1(N,L0)[p]]
     for p in L}
+    print(L0)
+    print(L)
     L=teste1(N,L)
-    tab[t2] = {
-    p: [x for x in L[p] if x not in teste2(N,L)[p]]
+    tab['t2'] = {
+    p: [x for x in L[p] if x not in teste2(N,L0)[p]]
     for p in L}
     L=teste2(N,L)
-    tab[t3] = {
-    p: [x for x in L[p] if x not in teste3(N,L)[p]]
+    tab['t3'] = {
+    p: [x for x in L[p] if x not in teste3(N,L0)[p]]
     for p in L}
     L=teste3(N,L)    
-    tab[nc] = {
-    p: [x for x in L[p] if x not in normal_comp(N,L)[p]]
+    tab['nc'] = {
+    p: [x for x in L[p] if x not in normal_comp(N,L0)[p]]
     for p in L}
     L=normal_comp(N,L)
     if any([len(L[p])==0 for p in L]):
@@ -152,23 +155,23 @@ def find(a,b):
   ##### Latex ####
     
 def tex_np_vazio(N,p):
-    print(f"{N} não é simples pois, para qualquer valor de n_{p}(G) com #G={G} G tem um subrupo normal. Note que, pelos teoremas de Sylow, temos n_{p}(G)\in({np(N)[p]})")
+    print(f"{N} não é simples pois, para qualquer valor de n_{p}(G) com #G={N} G tem um subrupo normal. Note que, pelos teoremas de Sylow, temos n_{p}(G)={np(N)[p]}")
 
 def rem_np(N,x,p,L):
-    if x="t1":
-    print(f"n_{p}(G) não pode ser nenhum dos elementos de {L}, pelo TESTE1")
-    if x="t2":
-    print(f"n_{p}(G) não pode ser nenhum dos elementos de {L}, pelo TESTE2")
-    if x="t3":
-    print(f"n_{p}(G) não pode ser nenhum dos elementos de {L}, pelo TESTE3")
-    if x="t1":
-    print(f"n_{p}(G) não pode ser nenhum dos elementos de {L}, pelo TESTE DO COMPLEMENTO NORMAL")
+    if x=="t1":
+        print(f"n_{p}(G) não pode ser nenhum dos elementos de {L}, pelo TESTE1")
+    if x=="t2":
+        print(f"n_{p}(G) não pode ser nenhum dos elementos de {L}, pelo TESTE2")
+    if x=="t3":
+        print(f"n_{p}(G) não pode ser nenhum dos elementos de {L}, pelo TESTE3")
+    if x=="nc":
+        print(f"n_{p}(G) não pode ser nenhum dos elementos de {L}, pelo TESTE DO COMPLEMENTO NORMAL")
     
 def teste_tex(N):
-    R=teste_tabel
+    R=teste_tabel(N)
     if R[0]=='np':
         p=R[1]
-        tab=R[3]
+        tab=R[2]
         tex_np_vazio(N,p)
         for x in tab:
             if len(tab[x][p])!=0:
@@ -242,8 +245,4 @@ def SylowList(Nmin, Nmax):
     return []
 
 
-#print(len(find(20000,50000)))
-# 17 de 1 a 1000
-# 162 de 1000 a 10000
-# 492 de 10000 a 50000
-#SylowList(24,25) 
+teste_tex(240)
